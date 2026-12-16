@@ -1117,7 +1117,7 @@ window.renderDashboardAnalitik = function() {
             <div class="bs-slide-card">
                 <div class="bs-slide-head">
                     <span class="bs-slide-title"><i class="fas fa-industry"></i> Operasional Hari Ini</span>
-                    <span class="bs-slide-badge lime">Real-Time</span>
+                    <span class="bs-slide-badge lime">Hari Ini</span>
                 </div>
                 <div class="bs-kpi-big">${loyangHariIni} <span style="font-size: 13px; color: #64748b;">Loyang Diproduksi</span></div>
                 <div class="bs-kpi-split">
@@ -1380,7 +1380,7 @@ window.renderDashboardAnalitik = function() {
             radarHtml += `
                 <div class="bs-radar-card">
                     <div class="bs-slide-head" style="margin-bottom: 8px;">
-                        <span class="bs-slide-title"><i class="fas fa-undo-alt" style="color:#dc2626;"></i> Barang sisa / Retur</span>
+                        <span class="bs-slide-title"><i class="fas fa-undo-alt" style="color:#dc2626;"></i> Barang Sisa (BS)</span>
                         <span class="bs-slide-badge ${parseFloat(pctBs) > 5 ? 'down' : 'up'}">${pctBs}% Omset</span>
                     </div>
                     <div style="font-size: 18px; font-weight: 900; color: #dc2626; margin-bottom: 8px;">${fmtRp(totalBsBulan)} <span style="font-size:10.5px; color:#64748b; font-weight:700;">bulan ini</span></div>
@@ -1389,12 +1389,10 @@ window.renderDashboardAnalitik = function() {
                             <span>${escapeHTML(nm)}</span>
                             <span style="color:#dc2626; font-weight:800;">${cnt}x retur</span>
                         </div>
-                    `).join('') : '<div style="font-size:11.5px; color:#16a34a; font-weight:700;"><i class="fas fa-check-circle"></i> Belum ada retur BS tercatat bulan ini.</div>'}
+                    `).join('') : '<div style="font-size:11.5px; color:#16a34a; font-weight:700;"><i class="fas fa-check-circle"></i> Belum ada barang sisa bulan ini.</div>'}
                 </div>
             `;
         }
-
-        // Peringatan Stok Kritis (Bolu & Bahan Baku <= 0)
         const stokKritis = [];
         (typeof produkBolu !== 'undefined' ? produkBolu : []).forEach(p => {
             const s = ambilStokAman(p, targetCabang);
@@ -1408,8 +1406,8 @@ window.renderDashboardAnalitik = function() {
         radarHtml += `
             <div class="bs-radar-card">
                 <div class="bs-slide-head" style="margin-bottom: 8px;">
-                    <span class="bs-slide-title"><i class="fas fa-exclamation-triangle" style="color:#f59e0b;"></i> Peringatan Stok</span>
-                    <span class="bs-slide-badge ${stokKritis.length > 0 ? 'down' : 'up'}">${stokKritis.length} Kritis</span>
+                    <span class="bs-slide-title"><i class="fas fa-exclamation-triangle" style="color:#f59e0b;"></i> Stok Habis / Menipis</span>
+                    <span class="bs-slide-badge ${stokKritis.length > 0 ? 'down' : 'up'}">${stokKritis.length > 0 ? stokKritis.length + ' Habis' : 'Aman'}</span>
                 </div>
                 ${stokKritis.length === 0
                     ? '<div style="font-size:12px; color:#16a34a; font-weight:700;"><i class="fas fa-check-circle"></i> Semua stok bolu dan bahan baku aman.</div>'
