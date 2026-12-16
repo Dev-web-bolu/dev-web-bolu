@@ -2696,3 +2696,26 @@ tfoot tr td.auto-value { color: white !important; }
 .bio-switch-link:hover {
     color: var(--primary);
 }
+/* === KUNCI HALAMAN LOGIN AGAR TIDAK BISA SCROLL & DASHBOARD TIDAK BOCOR === */
+#auth-screen {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    overflow: hidden !important;
+    overscroll-behavior: none !important;
+    box-sizing: border-box !important;
+}
+
+html:has(#auth-screen:not([style*="display: none"]):not([style*="display:none"])),
+body:has(#auth-screen:not([style*="display: none"]):not([style*="display:none"])) {
+    overflow: hidden !important;
+    height: 100% !important;
+    overscroll-behavior: none !important;
+}
+
+body:has(#auth-screen:not([style*="display: none"]):not([style*="display:none"])) .page-container,
+body:has(#auth-screen:not([style*="display: none"]):not([style*="display:none"])) #bottom-nav-pegawai {
+    visibility: hidden !important;
+}
